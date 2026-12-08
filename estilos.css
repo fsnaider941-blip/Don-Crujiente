@@ -1,0 +1,324 @@
+/* ===== COLORES NEÓN =====
+   Cambia aquí un color y se actualiza en toda la página */
+:root {
+  --fondo-oscuro: #000;
+  --neon-rosa: #ff2a6d;
+  --neon-naranja: #ff8a00;
+  --neon-amarillo: #fff200;
+  --neon-celeste: #00e5ff;
+}
+
+/* ===== GENERAL ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px; /* evita que el menú tape los títulos */
+}
+
+body {
+  font-family: "Segoe UI", Verdana, sans-serif;
+  background: #000;
+  color: #f1eef7;
+  line-height: 1.5;
+}
+
+/* ===== BANNER ===== */
+.banner {
+  position: relative;
+  background: var(--fondo-oscuro);
+  color: #e8e8ff;
+  text-align: center;
+  padding: 56px 20px 48px;
+}
+
+/* franja neón en la parte baja del banner */
+.banner::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 12px;
+  background: repeating-linear-gradient(45deg, var(--neon-rosa) 0 14px, var(--neon-amarillo) 14px 28px);
+  box-shadow: 0 0 14px var(--neon-rosa);
+}
+
+/* título como letrero de neón */
+.banner h1 {
+  display: inline-block;
+  font-family: Impact, "Arial Black", sans-serif-black, sans-serif;
+  font-weight: normal;
+  font-size: clamp(2.6rem, 9vw, 4.6rem);
+  color: var(--neon-amarillo);
+  letter-spacing: 2px;
+  text-shadow: 0 0 6px var(--neon-amarillo), 0 0 18px #ffb300, 0 0 34px var(--neon-rosa);
+  padding: 6px 32px 10px;
+  margin: 12px;
+  border: 5px solid var(--neon-rosa);
+  border-radius: 14px;
+  /* marco rosa que brilla y aro celeste por fuera */
+  box-shadow:
+    0 0 12px var(--neon-rosa),
+    inset 0 0 12px var(--neon-rosa),
+    0 0 0 5px var(--fondo-oscuro),
+    0 0 0 8px var(--neon-celeste),
+    0 0 22px 8px rgba(0, 229, 255, 0.55);
+}
+
+.banner p {
+  margin-top: 8px;
+  font-size: 1.1rem;
+}
+
+/* ===== MENÚ ===== */
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #0b0714;
+  border-bottom: 3px solid var(--neon-celeste);
+  box-shadow: 0 4px 16px rgba(0, 229, 255, 0.5);
+}
+
+/* cada botón tiene su propio color neón */
+.menu a:nth-child(1) { --neon: var(--neon-rosa); }
+.menu a:nth-child(2) { --neon: var(--neon-naranja); }
+.menu a:nth-child(3) { --neon: var(--neon-amarillo); }
+.menu a:nth-child(4) { --neon: var(--neon-celeste); }
+
+/* cada enlace parece un botón con relieve */
+.menu a {
+  padding: 10px 20px;
+  background: var(--fondo-oscuro);
+  color: var(--neon);
+  text-shadow: 0 0 8px var(--neon);
+  font-weight: bold;
+  text-decoration: none;
+  border: 3px solid var(--neon);
+  border-radius: 10px;
+  box-shadow: 0 5px 0 var(--neon), 0 0 16px var(--neon);
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+
+/* al pasar el mouse, el botón se enciende */
+.menu a:hover {
+  background: var(--neon);
+  color: var(--fondo-oscuro);
+  text-shadow: none;
+}
+
+/* al presionar, el botón "se hunde" */
+.menu a:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--neon), 0 0 10px var(--neon);
+}
+
+.menu a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ===== CONTENIDO ===== */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Cada sección tiene su propio color neón */
+#hamburguesas    { --tono: var(--neon-rosa); }
+#broaster        { --tono: var(--neon-naranja); }
+#acompanamientos { --tono: var(--neon-amarillo); }
+#bebidas         { --tono: var(--neon-celeste); }
+
+section {
+  margin: 40px 0;
+}
+
+section h2 {
+  font-family: Impact, "Arial Black", sans-serif-black, sans-serif;
+  font-weight: normal;
+  font-size: 2.2rem;
+  color: #fff;
+  text-shadow: 0 0 12px var(--tono);
+  letter-spacing: 1px;
+  padding-bottom: 6px;
+  margin-bottom: 22px;
+  border-bottom: 5px solid var(--tono);
+  box-shadow: 0 7px 12px -7px var(--tono); /* brillo debajo de la línea */
+}
+
+.lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 26px;
+}
+
+/* ===== FICHA DE PRODUCTO ===== */
+.plato {
+  background: #0d0a14;
+  border: 2px solid var(--tono);
+  border-radius: 10px;
+  box-shadow: 0 0 18px var(--tono), inset 0 0 14px rgba(255, 255, 255, 0.04);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* círculo oscuro con aro de neón */
+.foto {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 3px solid var(--tono);
+  background: var(--fondo-oscuro);
+  box-shadow: 0 0 12px var(--tono), inset 0 0 12px var(--tono);
+  font-size: 2.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.plato h3 {
+  color: #fff;
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+
+.plato p {
+  flex-grow: 1; /* empuja el precio al fondo de la ficha */
+  font-size: 0.95rem;
+  color: #cfc9dc;
+}
+
+/* precio como cartel de neón */
+.precio {
+  align-self: flex-start;
+  margin-top: 14px;
+  padding: 4px 16px;
+  border: 2px solid var(--tono);
+  border-radius: 999px;
+  background: var(--fondo-oscuro);
+  color: var(--tono);
+  text-shadow: 0 0 8px var(--tono);
+  box-shadow: 0 0 10px var(--tono);
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* ===== PIE DE PÁGINA ===== */
+.pie {
+  background: var(--fondo-oscuro);
+  color: #e8e8ff;
+  text-align: center;
+  padding: 24px 20px;
+  font-size: 0.9rem;
+  border-top: 3px solid var(--neon-rosa);
+  box-shadow: 0 -4px 16px rgba(255, 42, 109, 0.5);
+}
+
+/* ===== ADAPTACIÓN A TABLETS Y TELÉFONOS ===== */
+
+/* Tablets (hasta 900px): se mantienen 3 columnas, pero más compactas */
+@media (max-width: 900px) {
+  main {
+    padding: 16px;
+  }
+
+  .lista {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .plato {
+    padding: 16px;
+  }
+
+  .foto {
+    width: 70px;
+    height: 70px;
+    font-size: 2.3rem;
+  }
+
+  section h2 {
+    font-size: 1.9rem;
+  }
+}
+
+/* Teléfonos (hasta 700px): 1 columna y ficha en horizontal */
+@media (max-width: 700px) {
+  html {
+    scroll-padding-top: 12px; /* en teléfono el menú no es fijo */
+  }
+
+  .banner {
+    padding: 40px 16px 36px;
+  }
+
+  .banner h1 {
+    font-size: 2.1rem;
+    letter-spacing: 1px;
+    padding: 4px 18px 8px;
+  }
+
+  .banner p {
+    font-size: 1rem;
+  }
+
+  /* menú en 2 columnas, sin cortarse */
+  .menu {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .menu a {
+    padding: 8px 4px;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+
+  section {
+    margin: 28px 0;
+  }
+
+  .lista {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  /* foto a la izquierda, texto a la derecha */
+  .plato {
+    display: grid;
+    grid-template-columns: 68px 1fr;
+    column-gap: 14px;
+    box-shadow: 0 0 14px var(--tono), inset 0 0 12px rgba(255, 255, 255, 0.04);
+  }
+
+  .foto {
+    grid-row: 1 / span 3;
+    width: 68px;
+    height: 68px;
+    font-size: 2.1rem;
+    margin-bottom: 0;
+  }
+
+  .precio {
+    align-self: start;
+    justify-self: start;
+    margin-top: 10px;
+  }
+}
